@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-Pb/mgY67zCraocWsge+7H50M+6IvNY032fpOPjNGkUg=";
 
   nativeBuildInputs = [ installShellFiles ];
-  nativeCheckInputs = [ python3 ];
+  nativeCheckInputs = [ python3 ] ++ lib.optional stdenv.hostPlatform.isDarwin python3.pkgs.xattr;
   env.TZDIR = "${tzdata}/share/zoneinfo";
 
   # The CLI tests use fixtures from the sibling library crate.
